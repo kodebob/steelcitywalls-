@@ -9,7 +9,7 @@ export const site = {
   email: "info@steelcitywalls.com",
   hic: "PA227726",
   insurance: "$1M liability insured",
-  region: "Pittsburgh's South Hills",
+  region: "Greater Pittsburgh",
   // Big photo at the top of the homepage and town pages.
   heroImage: "/projects/driveway-walls-block-steps/01-finished.jpg",
   heroAlt: "Block retaining walls and built-in block steps along a new driveway",
@@ -65,25 +65,24 @@ export const steps = [
   { title: "Clean finish", text: "We grade, clean up and walk the finished job with you before we call it done." },
 ];
 
-export const towns = [
-  "West Mifflin",
-  "Jefferson Hills",
-  "Bethel Park",
-  "Pleasant Hills",
-  "Baldwin",
-  "Whitehall",
-  "Brentwood",
-  "Mt. Lebanon",
-  "Upper St. Clair",
-  "South Park",
-  "Munhall",
-  "Dravosburg",
-  "Clairton",
-  "Elizabeth",
-].map((name) => ({
-  name,
-  slug: name.toLowerCase().replace(/\./g, "").replace(/\s+/g, "-"),
-}));
+// Each town gets its own page at /retaining-walls/<slug>. Dropping a town?
+// Add its slug to the redirects in next.config.ts so old links still land.
+const areas = {
+  South: ["Mt. Lebanon", "Upper St. Clair", "Peters Township", "Bethel Park", "South Fayette", "Jefferson Hills"],
+  North: ["Sewickley", "Sewickley Heights", "Wexford", "Franklin Park", "Cranberry Township", "Hampton Township"],
+  East: ["Fox Chapel", "O'Hara Township", "Oakmont", "Murrysville"],
+  City: ["Shadyside", "Squirrel Hill", "Point Breeze"],
+} as const;
+
+export type Area = keyof typeof areas;
+
+export const towns = (Object.entries(areas) as [Area, readonly string[]][]).flatMap(([area, names]) =>
+  names.map((name) => ({
+    name,
+    area,
+    slug: name.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-"),
+  })),
+);
 
 export const faqs = [
   {
@@ -92,7 +91,7 @@ export const faqs = [
   },
   {
     q: "Does my wall need a permit or an engineer?",
-    a: "Many South Hills municipalities require engineering and a permit for walls over 4 ft. If yours does, we coordinate the engineer, surveyor and permit for you.",
+    a: "Many Pittsburgh-area municipalities require engineering and a permit for walls over 4 ft. If yours does, we coordinate the engineer, surveyor and permit for you.",
   },
   {
     q: "Can you fix my wall instead of replacing it?",

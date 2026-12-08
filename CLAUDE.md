@@ -1,6 +1,6 @@
 # Steel City Retaining Walls — website
 
-Marketing site for Steel City Retaining Walls LLC (Pittsburgh South Hills). Goal: turn visitors into estimate requests (form + phone calls).
+Marketing site for Steel City Retaining Walls LLC (Greater Pittsburgh). Goal: turn visitors into estimate requests (form + phone calls).
 
 ## Stack
 Next.js 15 (App Router, static where possible) · Tailwind CSS 4 · TypeScript · deployed on Vercel at steelcitywalls.com. Fonts are self-hosted via @fontsource (Barlow, Barlow Condensed). No database.

@@ -4,7 +4,7 @@ import { FinalCTA, ProjectCard } from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Our Work — Retaining Wall Projects",
-  description: "Retaining walls, patios and hardscape projects built by Steel City Retaining Walls across Pittsburgh's South Hills.",
+  description: "Retaining walls, patios and hardscape projects built by Steel City Retaining Walls across Greater Pittsburgh.",
   alternates: { canonical: "/projects" },
 };
 
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
             Walls we&apos;ve built.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Real jobs from around the South Hills. Click any project for every photo and the details.
+            Real jobs from around Pittsburgh. Click any project for every photo and the details.
           </p>
           <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2">
             {projects.map((p) => (

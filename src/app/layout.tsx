@@ -13,11 +13,11 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Retaining Walls Pittsburgh & South Hills | ${site.name}`,
+    default: `Retaining Walls Pittsburgh, PA | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Retaining wall installation and replacement, patios, walkways and outdoor fireplaces in Pittsburgh's South Hills. Engineered walls, permits handled, free estimates. Licensed & insured.",
+    "Retaining wall installation and replacement, patios, walkways and outdoor fireplaces across Greater Pittsburgh. Engineered walls, permits handled, free estimates. Licensed & insured.",
   openGraph: {
     type: "website",
     siteName: site.name,

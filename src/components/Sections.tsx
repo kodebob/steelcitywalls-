@@ -19,7 +19,7 @@ function Label({ children, dark = false }: { children: React.ReactNode; dark?: b
 
 export function Hero({ town }: { town?: string }) {
   const hero = getFeaturedProject()?.cover;
-  const where = town ? `${town}, PA` : "Pittsburgh's South Hills";
+  const where = town ? `${town}, PA` : "Greater Pittsburgh";
   return (
     <section className="bg-ink text-paper">
       <div className="lg:grid lg:min-h-[calc(100svh-72px)] lg:grid-cols-12">
@@ -408,23 +408,35 @@ export function ServiceArea({ current }: { current?: string }) {
       <div className={`${wrap} grid gap-8 py-16 lg:grid-cols-12`}>
         <div className="lg:col-span-4">
           <Label>Where we work</Label>
-          <p className="mt-3 font-display text-3xl font-bold leading-tight">South Hills and nearby.</p>
+          <p className="mt-3 font-display text-3xl font-bold leading-tight">Pittsburgh and the communities around it.</p>
+          <p className="mt-3 max-w-sm text-muted">Don&apos;t see your town? If you&apos;re within an hour of the city, call us.</p>
         </div>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-4">
-          {towns.map((t) => (
-            <li key={t.slug}>
-              <Link
-                href={`/retaining-walls/${t.slug}`}
-                aria-current={current === t.slug ? "page" : undefined}
-                className={`inline-block py-1.5 underline-offset-4 hover:underline ${
-                  current === t.slug ? "font-bold text-ink underline" : "text-muted hover:text-ink"
-                }`}
-              >
-                {t.name}
-              </Link>
-            </li>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8">
+          {(["South", "North", "East", "City"] as const).map((area) => (
+            <div key={area}>
+              <h3 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-ink">
+                {area === "City" ? "In the city" : `${area} of the city`}
+              </h3>
+              <ul className="mt-2 space-y-1">
+                {towns
+                  .filter((t) => t.area === area)
+                  .map((t) => (
+                    <li key={t.slug}>
+                      <Link
+                        href={`/retaining-walls/${t.slug}`}
+                        aria-current={current === t.slug ? "page" : undefined}
+                        className={`inline-block py-1 underline-offset-4 hover:underline ${
+                          current === t.slug ? "font-bold text-ink underline" : "text-muted hover:text-ink"
+                        }`}
+                      >
+                        {t.name}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
