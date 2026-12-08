@@ -42,7 +42,8 @@ export function PhotoStream({ photos, video, poster }: { photos: Photo[]; video?
               muted
               playsInline
               preload="metadata"
-              className="aspect-video w-full bg-ink object-cover"
+              // Shown whole in its own shape: phone videos are tall, and a wide crop would show only a thin band.
+              className="max-h-[80vh] w-full bg-ink object-contain"
             />
             <figcaption className="mt-2 text-sm text-muted">Video</figcaption>
           </figure>
