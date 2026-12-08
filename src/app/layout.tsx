@@ -8,6 +8,7 @@ import "@fontsource/barlow-condensed/800.css";
 import "./globals.css";
 import { faqs, services, site, towns } from "@/lib/site";
 import { Footer, Header, MobileCallBar } from "@/components/Chrome";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     url: site.url,
   },
   alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#17191c" };
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <MobileCallBar />
+        <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

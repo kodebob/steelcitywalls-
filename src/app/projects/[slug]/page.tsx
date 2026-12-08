@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <section className="relative h-[72svh] min-h-[460px] bg-ink text-paper">
-        <Image src={p.cover.src} alt={p.cover.alt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={p.cover.src} alt={p.cover.alt} fill priority sizes="100vw" className="object-cover" style={p.cover.position ? { objectPosition: p.cover.position } : undefined} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:pb-14">

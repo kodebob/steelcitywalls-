@@ -40,6 +40,23 @@ p {
   outline-offset: 3px;
 }
 
+/* Sections ease in the first time they come into view (see Reveal.tsx).
+   Visible by default; hidden only once the script runs, and never for
+   people who have asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+  .js-reveal .reveal.is-in > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 details > summary {
   list-style: none;
 }

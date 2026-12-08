@@ -45,7 +45,7 @@ export function PhotoStream({ photos, video, poster }: { photos: Photo[]; video?
               // Shown whole in its own shape: phone videos are tall, and a wide crop would show only a thin band.
               className="max-h-[80vh] w-full bg-ink object-contain"
             />
-            <figcaption className="mt-2 text-sm text-muted">Video</figcaption>
+            <figcaption className="mt-2 text-sm text-muted">Walking the finished job</figcaption>
           </figure>
         )}
         {photos.map((p, i) => {

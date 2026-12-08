@@ -11,7 +11,7 @@ import path from "node:path";
 const ROOT = path.join(process.cwd(), "public", "projects");
 const IMAGE = /\.(jpe?g|png|webp|avif)$/i;
 
-export type Photo = { src: string; alt: string; caption?: string };
+export type Photo = { src: string; alt: string; caption?: string; /** CSS object-position for the cover crop, e.g. "50% 25%". */ position?: string };
 
 export type Project = {
   slug: string;
@@ -30,6 +30,7 @@ export type Project = {
 
 type Meta = Partial<Omit<Project, "slug" | "cover" | "photos" | "video">> & {
   cover?: string;
+  coverPosition?: string;
   video?: string;
   captions?: Record<string, string>;
 };
@@ -53,7 +54,8 @@ function load(slug: string): Project | null {
     });
   if (photos.length === 0) return null;
 
-  const cover = photos.find((p) => p.src.endsWith(`/${meta.cover}`)) ?? photos[0];
+  const found = photos.find((p) => p.src.endsWith(`/${meta.cover}`)) ?? photos[0];
+  const cover = meta.coverPosition ? { ...found, position: meta.coverPosition } : found;
   const videoFile = meta.video ?? files.find((f) => /\.mp4$/i.test(f));
 
   return {

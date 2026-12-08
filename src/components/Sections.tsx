@@ -4,6 +4,7 @@ import { faqs, services, site, steps, towns, warningSigns } from "@/lib/site";
 import { getFeaturedProject, getProjects, type Project } from "@/lib/projects";
 import { QuoteForm } from "./QuoteForm";
 import { ArrowIcon, PhoneIcon } from "./Icons";
+import { WallSectionDrawing, wallParts } from "./WallSection";
 
 const wrap = "mx-auto max-w-7xl px-5 sm:px-8";
 const h2 = "font-display text-4xl font-bold leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl";
@@ -102,7 +103,7 @@ export function FeaturedProject() {
   const p = getFeaturedProject();
   if (!p) return null;
   return (
-    <section id="work" className="bg-paper">
+    <section id="work" className="reveal bg-paper">
       <div className={`${wrap} grid gap-10 py-20 lg:grid-cols-12 lg:gap-14 lg:py-28`}>
         <div className="lg:col-span-5">
           <Label>Featured job · {p.town}</Label>
@@ -167,11 +168,9 @@ export function ProjectCard({ p, big = false }: { p: Project; big?: boolean }) {
           fill
           sizes={big ? "(min-width: 1024px) 800px, 100vw" : "(min-width: 1024px) 400px, 50vw"}
           className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          style={p.cover.position ? { objectPosition: p.cover.position } : undefined}
         />
-        <span className="absolute right-3 top-3 bg-ink/80 px-2.5 py-1 text-xs font-bold text-paper">
-          {p.photos.length} photo{p.photos.length === 1 ? "" : "s"}
-          {p.video ? " + video" : ""}
-        </span>
+        {p.video && <span className="absolute right-3 top-3 bg-ink/85 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-paper">Video</span>}
       </div>
       <div className="mt-3 flex justify-between gap-4 text-sm">
         <span className="font-semibold text-ink group-hover:underline group-hover:underline-offset-4">{p.title}</span>
@@ -186,7 +185,7 @@ export function Gallery() {
   const others = getProjects().filter((p) => p.slug !== featured?.slug);
   const tiles = others.slice(0, 2).map((p) => ({ p }));
   return (
-    <section className="bg-paper pb-20 lg:pb-28">
+    <section className="reveal bg-paper pb-20 lg:pb-28">
       <div className={wrap}>
         <div className="flex items-end justify-between gap-6 border-t border-[#d9d5cc] pt-10">
           <h2 className={h2}>More of our work</h2>
@@ -234,7 +233,7 @@ export function Services() {
   const all = getProjects();
   const sideImg = (all.find((p) => !p.featured) ?? all[0])?.cover;
   return (
-    <section id="services" className="bg-white">
+    <section id="services" className="reveal bg-white">
       <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-12 lg:py-28`}>
         <div className="lg:col-span-4">
           <Label>What we build</Label>
@@ -264,6 +263,45 @@ export function Services() {
             </Link>
           </li>
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- How we build: the wall in section ---------------- */
+
+export function HowWeBuild() {
+  return (
+    <section id="how-we-build" className="reveal border-t border-[#d9d5cc] bg-paper">
+      <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-12 lg:gap-14 lg:py-28`}>
+        <div className="lg:col-span-5">
+          <Label>How we build</Label>
+          <h2 className={`${h2} mt-4`}>What goes into a wall that lasts.</h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            A wall is only as good as what&apos;s under it and behind it. Most of it is buried by the time you see the finished job,
+            so here it is.
+          </p>
+          <ol className="mt-10 border-t-2 border-ink">
+            {wallParts.map((part, i) => (
+              <li key={part.title} className="grid grid-cols-[2.25rem_1fr] gap-3 border-b border-[#d9d5cc] py-3.5">
+                <span className="flex h-6 w-6 items-center justify-center bg-ink font-display text-sm font-bold text-gold">{i + 1}</span>
+                <p className="leading-snug text-muted">
+                  <span className="font-semibold text-ink">{part.title}.</span> {part.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-sm leading-relaxed text-muted">
+            Every wall we build gets a compacted base and drainage. Walls over 4 ft are designed by a professional engineer, and we build them
+            to that plan.
+          </p>
+        </div>
+        <figure className="lg:col-span-7 lg:self-center">
+          <div className="border border-[#d9d5cc] bg-white p-4 sm:p-8">
+            <WallSectionDrawing className="h-auto w-full" />
+          </div>
+          <figcaption className="mt-3 text-sm text-muted">Segmental block retaining wall in section. Simplified; every engineered wall follows its own design.</figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -309,7 +347,7 @@ export function WarningSigns() {
 
 export function Process() {
   return (
-    <section id="process" className="bg-paper">
+    <section id="process" className="reveal bg-paper">
       <div className={`${wrap} py-20 lg:py-28`}>
         <Label>How a job goes</Label>
         <h2 className={`${h2} mt-4 max-w-2xl`}>From first call to finished wall.</h2>
@@ -331,7 +369,7 @@ export function Process() {
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-white">
+    <section id="faq" className="reveal bg-white">
       <div className={`${wrap} grid gap-10 py-20 lg:grid-cols-12 lg:py-28`}>
         <div className="lg:col-span-4">
           <Label>Questions</Label>

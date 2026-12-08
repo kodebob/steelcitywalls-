@@ -1,4 +1,4 @@
-import { FAQ, FeaturedProject, FinalCTA, Gallery, Hero, Process, ServiceArea, Services, TrustStrip, WarningSigns } from "@/components/Sections";
+import { FAQ, FeaturedProject, FinalCTA, Gallery, Hero, HowWeBuild, Process, ServiceArea, Services, TrustStrip, WarningSigns } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -8,6 +8,7 @@ export default function Home() {
       <FeaturedProject />
       <Gallery />
       <Services />
+      <HowWeBuild />
       <WarningSigns />
       <Process />
       <FAQ />
