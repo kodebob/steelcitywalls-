@@ -1,0 +1,21 @@
+{
+  "title": "Driveway walls with built-in block steps",
+  "town": "South Hills",
+  "date": "2026-09",
+  "featured": false,
+  "order": 2,
+  "cover": "01-finished.jpg",
+  "summary": "Two block retaining walls along a sloped driveway, with block-capped steps built into the wall up to the front walk.",
+  "story": [
+    "The yard drops steeply to the driveway, so two block walls hold the grade on either side.",
+    "Steps up to the front walk are framed by the wall itself, with caps stepping down alongside each tread."
+  ],
+  "specs": [
+    ["Scope", "Retaining walls and wall steps"],
+    ["Wall type", "Segmental block with caps"],
+    ["Detail", "Steps framed into the wall"]
+  ],
+  "captions": {
+    "01-finished.jpg": "Both walls and the steps, from above"
+  }
+}

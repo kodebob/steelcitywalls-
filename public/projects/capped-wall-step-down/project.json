@@ -1,0 +1,20 @@
+{
+  "title": "Capped wall with step-down",
+  "town": "South Hills",
+  "date": "2026-09",
+  "featured": false,
+  "order": 4,
+  "cover": "01-finished.jpg",
+  "summary": "Capped block retaining wall with a stepped cap line beside the house.",
+  "story": [
+    "A capped block retaining wall, with the cap line stepped down to follow the grade toward the house."
+  ],
+  "specs": [
+    ["Scope", "New retaining wall"],
+    ["Wall type", "Segmental block with caps"],
+    ["Detail", "Stepped cap line"]
+  ],
+  "captions": {
+    "01-finished.jpg": "Finished wall, before final grading"
+  }
+}

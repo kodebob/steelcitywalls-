@@ -1,0 +1,30 @@
+{
+  "title": "90 ft engineered retaining wall",
+  "town": "West Mifflin",
+  "date": "2026-11",
+  "featured": true,
+  "order": 1,
+  "cover": "02-full-length.jpg",
+  "video": "walk-along.mp4",
+  "summary": "Emergency tear-out and replacement of a failing wall: 90 ft long, 6 ft tall, engineered and permitted.",
+  "story": [
+    "The homeowner's old wall was failing and needed to come out fast.",
+    "Because the new wall is over 4 ft tall, it was designed by a professional engineer, the site was surveyed, and the permit went through West Mifflin borough before we started building.",
+    "We tore out the old wall, built the new one, then backfilled and graded the yard."
+  ],
+  "specs": [
+    ["Scope", "Emergency tear-out and replacement"],
+    ["Length", "90 ft"],
+    ["Height", "6 ft"],
+    ["Wall type", "Segmental block"],
+    ["Engineering", "Designed by a PE, site surveyed"],
+    ["Permits", "West Mifflin borough"]
+  ],
+  "captions": {
+    "01-hillside.jpg": "Finished wall holding back the hillside",
+    "02-full-length.jpg": "The full run along the property line",
+    "03-walk-along.jpg": "Walking the finished wall",
+    "04-wall-and-house.jpg": "Cap line below the house",
+    "05-wall-run.jpg": "Graded and cleaned up"
+  }
+}

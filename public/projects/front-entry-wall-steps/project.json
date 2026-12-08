@@ -1,0 +1,21 @@
+{
+  "title": "Front entry wall with cascading caps",
+  "town": "South Hills",
+  "date": "2026-07",
+  "featured": false,
+  "order": 3,
+  "cover": "01-finished.jpg",
+  "summary": "A block retaining wall beside the driveway that steps down with the front stairs, with fresh planting beds behind it.",
+  "story": [
+    "The wall holds the front slope along the driveway and steps down cap by cap beside the curved front stairs.",
+    "Planting beds and mulch behind the wall finish the entry."
+  ],
+  "specs": [
+    ["Scope", "Retaining wall and front beds"],
+    ["Wall type", "Segmental block with caps"],
+    ["Detail", "Stepped caps following the stairs"]
+  ],
+  "captions": {
+    "01-finished.jpg": "Finished wall beside the front stairs"
+  }
+}
